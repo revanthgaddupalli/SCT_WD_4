@@ -1,0 +1,363 @@
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #6b8cae;
+    --accent-color: #ff7e5f;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.tagline {
+    color: var(--secondary-color);
+    font-style: italic;
+}
+
+.app-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.input-section {
+    padding: 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.input-group {
+    display: flex;
+    margin-bottom: 1rem;
+}
+
+input, select {
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--accent-color);
+}
+
+#taskInput {
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+#dateInput, #timeInput {
+    margin-right: 0.5rem;
+    width: 150px;
+}
+
+.icon-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-right: 0.5rem;
+}
+
+.icon-input i {
+    position: absolute;
+    left: 10px;
+    font-size: 1rem;
+    color: #555;
+    pointer-events: none;
+}
+
+.icon-input input,
+.priority-wrapper select {
+    padding-left: 2rem;
+    appearance: none;
+}
+
+.priority-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.priority-wrapper i {
+    position: absolute;
+    left: 10px;
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.priority-low {
+    color: var(--success-color);
+}
+
+.priority-medium {
+    color: var(--warning-color);
+}
+
+.priority-high {
+    color: var(--danger-color);
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent-color);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff6a45;
+    color: white;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.filter-section {
+    padding: 1rem 1.5rem;
+    background-color: var(--light-color);
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: transparent;
+    color: var(--dark-color);
+    border: 1px solid #ddd;
+    padding: 0.5rem 1rem;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.task-list {
+    padding: 0;
+    list-style: none;
+}
+
+.task-item {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    background-color: #f9f9f9;
+}
+
+.task-item.overdue {
+    background-color: #ffe6e6;
+    border-left: 4px solid #dc3545;
+}
+
+.task-item.completed {
+    background-color: #f0f0f0;
+}
+
+.task-checkbox {
+    margin-right: 1rem;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-title {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.task-title.completed {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.task-details {
+    display: flex;
+    font-size: 0.85rem;
+    color: #666;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.task-date, .task-time, .task-priority {
+    display: flex;
+    align-items: center;
+    margin-right: 0.5rem;
+}
+
+.task-date i, 
+.task-time i, 
+.task-priority i {
+    margin-right: 0.3rem;
+}
+
+.task-priority.low {
+    color: var(--success-color);
+}
+
+.task-priority.medium {
+    color: var(--warning-color);
+}
+
+.task-priority.high {
+    color: var(--danger-color);
+}
+
+.task-priority.low i,
+.task-priority.medium i,
+.task-priority.high i {
+    margin-right: 0.3rem;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: #eee;
+    color: var(--dark-color);
+}
+
+.edit-btn:hover {
+    color: var(--primary-color);
+}
+
+.delete-btn:hover {
+    color: var(--danger-color);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #888;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.edit-input {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+.save-btn {
+    padding: 0.5rem 1rem;
+    background-color: var(--success-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.deleting {
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .input-group {
+        flex-direction: column;
+    }
+
+    #taskInput {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    #dateInput, #timeInput {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        margin-top: 1rem;
+        align-self: flex-end;
+    }
+
+    .filter-buttons {
+        flex-direction: column;
+    }
+}
